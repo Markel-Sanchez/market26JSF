@@ -5,7 +5,12 @@
 <ui:composition>
 	<h4>Menua</h4>
 	<h:link value="Hasiera" outcome="Hasiera" />
+	<h:link value="Saioa hasi" outcome="Login" />
+	<h:link value="Erregistratu" outcome="Erregistratu" />
 	<h:link value="Eskaintza sortu" outcome="EskaintzaSortu" />
 	<h:link value="Eskaintzak kontsultatu" outcome="EskaintzakKontsultatu" />
+	<h:form id="menuaForm">
+		<h:commandButton styleClass="botoia" value="Saioa itxi" action="#{saioa.saioaItxi}" immediate="true" />
+	</h:form>
 </ui:composition>
 </html>

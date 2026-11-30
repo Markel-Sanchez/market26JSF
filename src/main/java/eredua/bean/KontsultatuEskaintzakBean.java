@@ -30,7 +30,7 @@ public class KontsultatuEskaintzakBean implements Serializable {
 		BLFacade facadeBL = FacadeBean.getBusinessLogic();
 		if (facadeBL == null) {
 			FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR,
-					"Negozioaren logika ez dago eskuragarri (begiratu config.xml)", null));
+					"Negozioaren logika ez dago eskuragarri (begiratu datu-basea)", null));
 			return;
 		}
 		String testua = bilaketa == null ? "" : bilaketa;

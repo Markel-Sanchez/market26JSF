@@ -49,7 +49,11 @@ public class SortuEskaintzaBean implements Serializable {
 		FacesContext context = FacesContext.getCurrentInstance();
 		BLFacade facadeBL = FacadeBean.getBusinessLogic();
 		if (facadeBL == null) {
-			errorea(context, "Negozioaren logika ez dago eskuragarri (begiratu config.xml)");
+			errorea(context, "Negozioaren logika ez dago eskuragarri (begiratu datu-basea)");
+			return null;
+		}
+		if (!saioa.isSaioaHasita()) {
+			errorea(context, "Saioa hasi behar duzu eskaintza bat sortzeko");
 			return null;
 		}
 
@@ -59,7 +63,7 @@ public class SortuEskaintzaBean implements Serializable {
 			if (fitxategia != null)
 				Files.createDirectories(Path.of("src/main/resources/images"));
 			Sale sale = facadeBL.createSale(titulua, deskripzioa, egoera, prezioa, UtilDate.trim(data),
-					saioa.getSaltzailea(), fitxategia);
+					saioa.getSaltzailea().getEmail(), fitxategia);
 			if (sale == null) {
 				errorea(context, "Ezin izan da eskaintza sortu: saltzailea ez da existitzen");
 				return null;

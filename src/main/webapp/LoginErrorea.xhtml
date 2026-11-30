@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/facelets/templates/Txantiloia.xhtml">
+	<ui:define name="izenburua">Saioa hasi: errorea</ui:define>
+	<ui:define name="gorputza">
+		<h2>Ezin izan da saioa hasi</h2>
+		<h:form id="erroreaForm">
+			<p class="errorea">
+				<h:outputText value="#{saioa.email}" /> erabiltzailea ez dago erregistratuta edo pasahitza okerra da.
+			</p>
+			<p>
+				<h:commandButton styleClass="botoia" value="Berriz saiatu" action="login" />
+				<h:commandButton styleClass="botoia" value="Erregistratu" action="erregistratu" />
+			</p>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

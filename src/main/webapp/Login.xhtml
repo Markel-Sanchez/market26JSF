@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/facelets/templates/Txantiloia.xhtml">
+	<ui:define name="izenburua">Saioa hasi</ui:define>
+	<ui:define name="gorputza">
+		<h2>Saioa hasi</h2>
+		<h:form id="loginForm">
+			<table class="formularioa">
+				<tr>
+					<td>Email-a:</td>
+					<td><h:inputText id="email" value="#{saioa.email}" size="30"
+							required="true" requiredMessage="Email-a derrigorrezkoa da"
+							validatorMessage="Email-a ez da zuzena">
+							<f:validateRegex pattern="^[^@ ]+@[^@ ]+\.[a-zA-Z]+$" />
+						</h:inputText></td>
+					<td><h:message for="email" styleClass="errorea" /></td>
+				</tr>
+				<tr>
+					<td>Pasahitza:</td>
+					<td><h:inputSecret id="pasahitza" value="#{saioa.pasahitza}" size="30"
+							required="true" requiredMessage="Pasahitza derrigorrezkoa da" /></td>
+					<td><h:message for="pasahitza" styleClass="errorea" /></td>
+				</tr>
+			</table>
+			<p>
+				<h:commandButton styleClass="botoia" value="Sartu" action="#{saioa.egiaztatu}" />
+				<h:commandButton styleClass="botoia" value="Itxi" action="hasiera" immediate="true" />
+			</p>
+			<h:messages globalOnly="true" styleClass="mezuak" />
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

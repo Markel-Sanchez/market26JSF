@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/facelets/templates/Txantiloia.xhtml">
+	<ui:define name="izenburua">Erregistratu</ui:define>
+	<ui:define name="gorputza">
+		<h2>Erregistratu</h2>
+		<h:form id="erregistratuForm">
+			<table class="formularioa">
+				<tr>
+					<td>Email-a:</td>
+					<td><h:inputText id="email" value="#{erregistratu.email}" size="30"
+							required="true" requiredMessage="Email-a derrigorrezkoa da"
+							validatorMessage="Email-a ez da zuzena">
+							<f:validateRegex pattern="^[^@ ]+@[^@ ]+\.[a-zA-Z]+$" />
+						</h:inputText></td>
+					<td><h:message for="email" styleClass="errorea" /></td>
+				</tr>
+				<tr>
+					<td>Izena:</td>
+					<td><h:inputText id="izena" value="#{erregistratu.izena}" size="30"
+							required="true" requiredMessage="Izena derrigorrezkoa da" /></td>
+					<td><h:message for="izena" styleClass="errorea" /></td>
+				</tr>
+				<tr>
+					<td>Pasahitza:</td>
+					<td><h:inputSecret id="pasahitza" value="#{erregistratu.pasahitza}" size="30"
+							required="true" requiredMessage="Pasahitza derrigorrezkoa da"
+							validatorMessage="Pasahitzak gutxienez 3 karaktere izan behar ditu">
+							<f:validateRegex pattern="^.{3,}$" />
+						</h:inputSecret></td>
+					<td><h:message for="pasahitza" styleClass="errorea" /></td>
+				</tr>
+				<tr>
+					<td>Pasahitza errepikatu:</td>
+					<td><h:inputSecret id="pasahitza2" value="#{erregistratu.pasahitza2}" size="30"
+							required="true" requiredMessage="Pasahitza errepikatu behar da" /></td>
+					<td><h:message for="pasahitza2" styleClass="errorea" /></td>
+				</tr>
+			</table>
+			<p>
+				<h:commandButton styleClass="botoia" value="Erregistratu" action="#{erregistratu.erregistratu}" />
+				<h:commandButton styleClass="botoia" value="Itxi" action="#{erregistratu.itxi}" immediate="true" />
+			</p>
+			<h:messages globalOnly="true" styleClass="mezuak" />
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>
