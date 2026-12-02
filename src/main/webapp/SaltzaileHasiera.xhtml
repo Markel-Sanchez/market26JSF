@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<!--
+	Hasiera-orria saioa hasi duen saltzailearentzat (Login-ek "ok" itzultzean):
+	eskaintza sortu, eskaintzak kontsultatu edo saioa itxi.
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/facelets/templates/Txantiloia.xhtml">
+	<ui:define name="izenburua">Merkatua</ui:define>
+	<ui:define name="gorputza">
+		<h:form id="saltzaileHasieraForm">
+			<h2>Kaixo, <h:outputText value="#{saioa.saltzailea.name}" />!</h2>
+			<div class="hasiera-botoiak">
+				<h:commandButton styleClass="botoia" value="Eskaintza sortu" action="sortu" />
+				<h:commandButton styleClass="botoia" value="Eskaintzak kontsultatu" action="kontsultatu" />
+				<h:commandButton styleClass="botoia" value="Saioa itxi" action="#{saioa.saioaItxi}" />
+			</div>
+			<h:messages styleClass="mezuak" />
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

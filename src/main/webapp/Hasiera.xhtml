@@ -1,17 +1,20 @@
 <!DOCTYPE html>
+<!--
+	Hasiera-orria saioa hasi gabe dagoenean: saioa hasi, erregistratu edo
+	eskaintzak kontsultatu. Saioa hasita, SaltzaileHasiera.xhtml erabiltzen da.
+-->
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:h="jakarta.faces.html"
-	xmlns:f="jakarta.faces.core"
 	xmlns:ui="jakarta.faces.facelets">
 <ui:composition template="/WEB-INF/facelets/templates/Txantiloia.xhtml">
 	<ui:define name="izenburua">Merkatua</ui:define>
 	<ui:define name="gorputza">
 		<h:form id="hasieraForm">
 			<h2>Aukeratu</h2>
+			<!-- action-eko testua (login, erregistratu...) faces-config.xml-n dago lotuta orri batekin -->
 			<div class="hasiera-botoiak">
 				<h:commandButton styleClass="botoia" value="Saioa hasi" action="login" />
 				<h:commandButton styleClass="botoia" value="Erregistratu" action="erregistratu" />
-				<h:commandButton styleClass="botoia" value="Eskaintza sortu" action="sortu" />
 				<h:commandButton styleClass="botoia" value="Eskaintzak kontsultatu" action="kontsultatu" />
 			</div>
 			<h:messages styleClass="mezuak" />

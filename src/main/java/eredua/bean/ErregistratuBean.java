@@ -1,3 +1,7 @@
+/*
+ * "Erregistratu" erabilpen kasuaren bean-a (Erregistratu.xhtml): saltzaile
+ * berria sortzen du eta, ondo badoa, saioa hasteko orrira bidaltzen du.
+ */
 package eredua.bean;
 
 import java.io.Serializable;
@@ -9,9 +13,6 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
-/**
- * "Erregistratu" erabilpen kasuaren bean-a.
- */
 @Named("erregistratu")
 @SessionScoped
 public class ErregistratuBean implements Serializable {
@@ -55,6 +56,7 @@ public class ErregistratuBean implements Serializable {
 		pasahitza2 = null;
 	}
 
+	// null: mezua orri osoarena da (h:messages-ek erakusten du), ez osagai batena
 	private void errorea(FacesContext context, String mezua) {
 		context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, mezua, null));
 	}

@@ -1,3 +1,7 @@
+/*
+ * "Eskaintzak Kontsultatu" erabilpen kasuaren bean-a: eskaintzak bilatzen ditu
+ * (EskaintzakKontsultatu.xhtml) eta aukeratutakoa erakusten du (EskaintzaIkusi.xhtml).
+ */
 package eredua.bean;
 
 import java.io.Serializable;
@@ -13,10 +17,8 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
-/**
- * "Eskaintzak Kontsultatu" erabilpen kasuaren bean-a (EskaintzakKontsultatu eta
- * EskaintzaIkusi JSFak).
- */
+// SessionScoped: bilaketaren emaitzak eta aukeratutako eskaintza orri batetik
+// bestera mantentzen dira (EskaintzaIkusi-tik itzultzean taula ez da galtzen)
 @Named("kontsultatu")
 @SessionScoped
 public class KontsultatuEskaintzakBean implements Serializable {
@@ -37,7 +39,7 @@ public class KontsultatuEskaintzakBean implements Serializable {
 		eskaintzak = facadeBL.getPublishedSales(testua, UtilDate.trim(new Date()));
 	}
 
-	// Taulako "Ikusi" botoia: aukeratutako eskaintza erakutsi
+	// Taulako errenkada bakoitzeko "Ikusi" botoiak bere eskaintza pasatzen dio
 	public String ikusi(Sale sale) {
 		aukeratua = sale;
 		return "ikusi";

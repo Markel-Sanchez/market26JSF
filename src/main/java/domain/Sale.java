@@ -1,3 +1,7 @@
+/*
+ * Eskaintza domeinu-klasea (JPA entitatea): datu-baseko Sale taula.
+ * Saltzaile batek salgai jartzen duen produktua da, argazki batekin (aukerakoa).
+ */
 package domain;
 
 import java.awt.image.BufferedImage;
@@ -18,6 +22,8 @@ import jakarta.persistence.ManyToOne;
 @SuppressWarnings("serial")
 @Entity
 public class Sale implements Serializable {
+
+	// IDENTITY: datu-baseak ematen du zenbakia automatikoki (1, 2, 3...)
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer saleNumber;
@@ -28,33 +34,31 @@ public class Sale implements Serializable {
 	private Date pubDate;
 	private String fileName;
 
+	// Erlazioaren "jabea": Sale taulan saltzailearen email-a gordetzen da (gako arrotza)
 	@ManyToOne(targetEntity = Seller.class, fetch = FetchType.EAGER)
 	private Seller seller;
 
 	public Sale() {
-		super();
 	}
 
 	public Sale(String title, String description, int status, float price, Date pubDate, File file, Seller seller) {
-		super();
-
 		this.title = title;
 		this.description = description;
 		this.status = status;
 		this.price = price;
 		this.pubDate = pubDate;
+		this.seller = seller;
+		// Datu-basean argazkiaren izena bakarrik gordetzen da; irudia bera
+		// images karpetan kopiatzen da (IrudiServlet-ek handik erakusten du)
 		if (file != null) {
 			this.fileName = file.getName();
 			try {
-				BufferedImage img1 = ImageIO.read(file);
-				String path = "src/main/resources/images/";
-				File outputfile = new File(path + file.getName());
-				ImageIO.write(img1, "png", outputfile);
+				BufferedImage irudia = ImageIO.read(file);
+				ImageIO.write(irudia, "png", new File("src/main/resources/images/" + file.getName()));
 			} catch (IOException ex) {
 				System.out.println("Errorea argazkia gordetzean: " + ex.getMessage());
 			}
 		}
-		this.seller = seller;
 	}
 
 	public Integer getSaleNumber() {

@@ -1,14 +1,17 @@
+/*
+ * Negozioaren logikarako sarbidea bean guztientzat. Ez da JSF bean bat (ez du
+ * @Named): bean-ek FacadeBean.getBusinessLogic() deitzen dute zuzenean.
+ */
 package eredua.bean;
 
 import businessLogic.BLFacade;
 import businessLogic.BLFacadeImplementation;
 import dataAccess.HibernateDataAccess;
 
-/**
- * Negozioaren logikaren instantzia bakarra (Singleton), bean guztiek erabiltzen dutena.
- */
 public class FacadeBean {
 
+	// Singleton patroia: klasea kargatzean instantzia bakarra sortzen da, eta bean
+	// guztiek negozioaren logika bera (eta datu-basearekiko konexio bera) partekatzen dute.
 	private static FacadeBean singleton = new FacadeBean();
 
 	private static BLFacade facadeInterface;
@@ -18,6 +21,8 @@ public class FacadeBean {
 			facadeInterface = new BLFacadeImplementation(new HibernateDataAccess());
 			facadeInterface.initializeBD();
 		} catch (Throwable e) {
+			// Datu-basera konektatu ezin bada, facadeInterface null geratzen da eta
+			// bean-ek errore-mezu bat erakusten dute
 			System.out.println("FacadeBean: negozioaren logika sortzean errorea: " + e.getMessage());
 		}
 	}

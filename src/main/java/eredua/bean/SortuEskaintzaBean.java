@@ -1,3 +1,7 @@
+/*
+ * "Eskaintza Sortu" erabilpen kasuaren bean-a (EskaintzaSortu.xhtml): formularioaren
+ * datuak eta argazkia jaso, eta negozioaren logikari deitzen dio eskaintza sortzeko.
+ */
 package eredua.bean;
 
 import java.io.File;
@@ -27,14 +31,13 @@ import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.Part;
 
-/**
- * "Eskaintza Sortu" erabilpen kasuaren bean-a.
- */
 @Named("sortu")
 @SessionScoped
 public class SortuEskaintzaBean implements Serializable {
 	private static final long serialVersionUID = 1L;
 
+	// CDI-k saioko SaioaBean bera ematen digu (new egin gabe): horrela dakigu
+	// zein saltzailek hasi duen saioa
 	@Inject
 	private SaioaBean saioa;
 
@@ -43,6 +46,7 @@ public class SortuEskaintzaBean implements Serializable {
 	private Float prezioa;
 	private int egoera;
 	private Date data = getGaur();
+	// Part: h:inputFile-tik igotako fitxategia. transient: ez da saioarekin gordetzen
 	private transient Part argazkia;
 
 	public String sortu() {
@@ -52,6 +56,7 @@ public class SortuEskaintzaBean implements Serializable {
 			errorea(context, "Negozioaren logika ez dago eskuragarri (begiratu datu-basea)");
 			return null;
 		}
+		// Orri hau URLa idatzita ere ireki daiteke, beraz hemen ere egiaztatzen da
 		if (!saioa.isSaioaHasita()) {
 			errorea(context, "Saioa hasi behar duzu eskaintza bat sortzeko");
 			return null;
@@ -60,8 +65,6 @@ public class SortuEskaintzaBean implements Serializable {
 		File fitxategia = null;
 		try {
 			fitxategia = gordeArgazkia();
-			if (fitxategia != null)
-				Files.createDirectories(Path.of("src/main/resources/images"));
 			Sale sale = facadeBL.createSale(titulua, deskripzioa, egoera, prezioa, UtilDate.trim(data),
 					saioa.getSaltzailea().getEmail(), fitxategia);
 			if (sale == null) {
@@ -79,27 +82,30 @@ public class SortuEskaintzaBean implements Serializable {
 		} catch (IOException e) {
 			errorea(context, "Ezin izan da argazkia igo: fitxategiak irudi bat izan behar du");
 		} finally {
+			// Aldi baterako kopia ezabatu (Sale klaseak dagoeneko images karpetan gorde du)
 			if (fitxategia != null)
 				fitxategia.delete();
 		}
 		return null;
 	}
 
-	// Igotako argazkia aldi baterako fitxategi batean gorde (negozioaren logikak File bat behar du)
+	// Negozioaren logikak File bat behar du, baina nabigatzailetik Part bat iristen da.
+	// Horregatik argazkia aldi baterako karpeta batean gordetzen da, jatorrizko izenarekin.
 	private File gordeArgazkia() throws IOException {
 		if (argazkia == null || argazkia.getSize() == 0)
 			return null;
-		String izena = Path.of(argazkia.getSubmittedFileName()).getFileName().toString();
-		Path karpeta = Files.createTempDirectory("marketjsf");
-		Path helburua = karpeta.resolve(izena);
+		Files.createDirectories(Path.of("src/main/resources/images"));
+		String izena = new File(argazkia.getSubmittedFileName()).getName();
+		Path helburua = Files.createTempDirectory("marketjsf").resolve(izena);
 		try (InputStream in = argazkia.getInputStream()) {
 			Files.copy(in, helburua, StandardCopyOption.REPLACE_EXISTING);
 		}
 		File fitxategia = helburua.toFile();
-		fitxategia.deleteOnExit();
-		karpeta.toFile().deleteOnExit();
-		if (ImageIO.read(fitxategia) == null)
+		// ImageIO.read-ek null itzultzen du fitxategia irudi bat ez bada
+		if (ImageIO.read(fitxategia) == null) {
+			fitxategia.delete();
 			throw new IOException("fitxategia ez da irudi bat");
+		}
 		return fitxategia;
 	}
 
@@ -107,6 +113,7 @@ public class SortuEskaintzaBean implements Serializable {
 		context.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, mezua, null));
 	}
 
+	// Etorkizuneko data badu, Eskaintzak Kontsultatu-n ez da agertuko egun horretara arte
 	private String sortutaMezua(Sale sale) {
 		Date argitarapena = sale.getPublicationDate();
 		if (argitarapena != null && argitarapena.after(getGaur())) {
@@ -118,7 +125,7 @@ public class SortuEskaintzaBean implements Serializable {
 
 	public String itxi() {
 		garbitu();
-		return "hasiera";
+		return "saltzaileHasiera";
 	}
 
 	private void garbitu() {

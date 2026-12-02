@@ -1,10 +1,14 @@
+<!--
+	Hibernate-ren konfigurazioa: zein klase gorde (entitateak), zein datu-basetara
+	konektatu (MariaDB, "market" datu-basea) eta nola (taulak automatikoki sortu...).
+-->
 <persistence version="3.2"
 	xmlns="https://jakarta.ee/xml/ns/persistence"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd">
+	<!-- Izen hau JPAUtil-ek erabiltzen du: createEntityManagerFactory("iraunkortasuna") -->
 	<persistence-unit name="iraunkortasuna" transaction-type="RESOURCE_LOCAL">
 		<provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
-		<!-- Entitate-klaseak -->
 		<class>domain.Seller</class>
 		<class>domain.Sale</class>
 		<properties>
@@ -12,12 +16,14 @@
 			<property name="jakarta.persistence.jdbc.url" value="jdbc:mariadb://localhost:3307/market" />
 			<property name="jakarta.persistence.jdbc.user" value="root" />
 			<property name="jakarta.persistence.jdbc.password" value="admin" />
-			<!-- Hibernateko propietateak -->
 			<property name="hibernate.dialect" value="org.hibernate.dialect.MariaDBDialect" />
+			<!-- update: taulak ez badaude sortu egiten ditu, eta klaseak aldatzean eguneratu -->
 			<property name="hibernate.hbm2ddl.auto" value="update" />
+			<!-- commit-ak guk egiten ditugu (em.getTransaction().commit()) -->
 			<property name="hibernate.connection.autocommit" value="false" />
 			<property name="hibernate.connection.pool_size" value="1" />
 			<property name="hibernate.current_session_context_class" value="thread" />
+			<!-- Hibernate-k exekutatzen dituen SQL sententziak kontsolan erakutsi -->
 			<property name="hibernate.show_sql" value="true" />
 		</properties>
 	</persistence-unit>

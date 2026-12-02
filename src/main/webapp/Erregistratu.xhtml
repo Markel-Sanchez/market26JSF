@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+	Erregistratu: saltzaile berri bat sortzen du (email-a, izena eta pasahitza bi aldiz).
+	Ondo badoa, Login orrira joaten da saioa hasteko.
+-->
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core"
@@ -26,6 +30,7 @@
 				</tr>
 				<tr>
 					<td>Pasahitza:</td>
+					<!-- ^.{3,}$ : edozein karaktere, gutxienez 3 -->
 					<td><h:inputSecret id="pasahitza" value="#{erregistratu.pasahitza}" size="30"
 							required="true" requiredMessage="Pasahitza derrigorrezkoa da"
 							validatorMessage="Pasahitzak gutxienez 3 karaktere izan behar ditu">

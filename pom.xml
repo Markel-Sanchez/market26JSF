@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Maven-en konfigurazioa: proiektuak behar dituen liburutegiak (JSF, CDI, PrimeFaces,
+	Hibernate, MariaDB) eta nola sortu WAR fitxategia Tomcat-en exekutatzeko.
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -10,11 +14,6 @@
 	<packaging>war</packaging>
 	<name>MarketJSF</name>
 
-	<!--
-		Tomcat 10.1 -> Jakarta EE 10 (Servlet 6.0 / CDI 4.0 / Faces 4.0).
-		Datuen geruza: Hibernate + MariaDB (src/main/resources/META-INF/persistence.xml).
-	-->
-
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<maven.compiler.release>17</maven.compiler.release>
@@ -24,30 +23,17 @@
 		<cdi.version>4.0.1</cdi.version>
 		<weld.version>5.1.5.Final</weld.version>
 		<primefaces.version>15.0.19</primefaces.version>
-		<omnifaces.version>4.7.17</omnifaces.version>
-		<junit.version>5.10.2</junit.version>
 	</properties>
 
-	<dependencyManagement>
-		<dependencies>
-			<dependency>
-				<groupId>org.junit</groupId>
-				<artifactId>junit-bom</artifactId>
-				<version>${junit.version}</version>
-				<type>pom</type>
-				<scope>import</scope>
-			</dependency>
-		</dependencies>
-	</dependencyManagement>
-
 	<dependencies>
-		<!-- Jakarta Faces (Mojarra) -->
+		<!-- JSF (Jakarta Faces, Mojarra inplementazioa) -->
 		<dependency>
 			<groupId>org.glassfish</groupId>
 			<artifactId>jakarta.faces</artifactId>
 			<version>${faces.version}</version>
 		</dependency>
 
+		<!-- provided: Tomcat-ek dakar, beraz ez da WAR-ean sartzen -->
 		<dependency>
 			<groupId>jakarta.servlet</groupId>
 			<artifactId>jakarta.servlet-api</artifactId>
@@ -55,6 +41,8 @@
 			<scope>provided</scope>
 		</dependency>
 
+		<!-- CDI (@Named, @SessionScoped, @Inject) eta Weld inplementazioa. Tomcat-ek ez
+		     dakarrenez, WAR-ean sartu behar dira (ez provided) -->
 		<dependency>
 			<groupId>jakarta.enterprise</groupId>
 			<artifactId>jakarta.enterprise.cdi-api</artifactId>
@@ -67,20 +55,19 @@
 			<version>2.0.1</version>
 		</dependency>
 
-		<!-- CDI (Weld) -->
 		<dependency>
 			<groupId>org.jboss.weld.servlet</groupId>
 			<artifactId>weld-servlet-core</artifactId>
 			<version>${weld.version}</version>
 		</dependency>
 
+		<!-- Hibernate eta MariaDB (Hibernate 7-k JBoss Logging 3.6 behar du) -->
 		<dependency>
 			<groupId>org.jboss.logging</groupId>
 			<artifactId>jboss-logging</artifactId>
 			<version>3.6.1.Final</version>
 		</dependency>
 
-		<!-- Hibernate eta MariaDB -->
 		<dependency>
 			<groupId>org.hibernate.orm</groupId>
 			<artifactId>hibernate-core</artifactId>
@@ -93,25 +80,12 @@
 			<version>3.5.0</version>
 		</dependency>
 
-		<!-- PrimeFaces -->
+		<!-- PrimeFaces (p:dataTable, p:datePicker) -->
 		<dependency>
 			<groupId>org.primefaces</groupId>
 			<artifactId>primefaces</artifactId>
 			<version>${primefaces.version}</version>
 			<classifier>jakarta</classifier>
-		</dependency>
-
-		<!-- OmniFaces -->
-		<dependency>
-			<groupId>org.omnifaces</groupId>
-			<artifactId>omnifaces</artifactId>
-			<version>${omnifaces.version}</version>
-		</dependency>
-
-		<dependency>
-			<groupId>org.junit.jupiter</groupId>
-			<artifactId>junit-jupiter</artifactId>
-			<scope>test</scope>
 		</dependency>
 	</dependencies>
 
@@ -119,15 +93,11 @@
 		<!-- URLa: http://localhost:8080/MarketJSF -->
 		<finalName>MarketJSF</finalName>
 
-		<!-- Datu-basea eta argazkiak ez kopiatu target/classes-era -->
+		<!-- Igotako argazkiak ez kopiatu target/classes-era -->
 		<resources>
 			<resource>
 				<directory>src/main/resources</directory>
 				<excludes>
-					<exclude>*.temp</exclude>
-					<exclude>*.temp$</exclude>
-					<exclude>*.odb</exclude>
-					<exclude>*.odb$</exclude>
 					<exclude>images/**</exclude>
 				</excludes>
 			</resource>
@@ -143,11 +113,6 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-war-plugin</artifactId>
 				<version>3.4.0</version>
-			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-surefire-plugin</artifactId>
-				<version>3.2.5</version>
 			</plugin>
 		</plugins>
 	</build>

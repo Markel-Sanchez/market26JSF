@@ -1,34 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+	JSF-ren konfigurazioa: nabigazio-erregelak. Botoi baten action-ak (edo bean
+	metodo batek) itzultzen duen testuaren arabera, zein orrira joan erabakitzen da.
+-->
 <faces-config xmlns="https://jakarta.ee/xml/ns/jakartaee"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_4_0.xsd"
 	version="4.0">
 
+	<!-- Mezu lehenetsiak eta datak euskaraz -->
 	<application>
 		<locale-config>
 			<default-locale>eu</default-locale>
 		</locale-config>
 	</application>
 
-	<navigation-rule>
-		<from-view-id>/Hasiera.xhtml</from-view-id>
-		<navigation-case>
-			<from-outcome>sortu</from-outcome>
-			<to-view-id>/EskaintzaSortu.xhtml</to-view-id>
-			<redirect />
-		</navigation-case>
-		<navigation-case>
-			<from-outcome>kontsultatu</from-outcome>
-			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
-			<redirect />
-		</navigation-case>
-	</navigation-rule>
-
+	<!-- redirect: nabigatzailearen URLa orri berrira aldatzen da -->
 	<navigation-rule>
 		<from-view-id>/Login.xhtml</from-view-id>
 		<navigation-case>
 			<from-outcome>ok</from-outcome>
-			<to-view-id>/Hasiera.xhtml</to-view-id>
+			<to-view-id>/SaltzaileHasiera.xhtml</to-view-id>
 			<redirect />
 		</navigation-case>
 		<navigation-case>
@@ -47,20 +39,17 @@
 		</navigation-case>
 	</navigation-rule>
 
-	<navigation-rule>
-		<from-view-id>/EskaintzaIkusi.xhtml</from-view-id>
-		<navigation-case>
-			<from-outcome>kontsultatu</from-outcome>
-			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
-			<redirect />
-		</navigation-case>
-	</navigation-rule>
-
+	<!-- "*": edozein orritatik erabil daitezkeen erregelak -->
 	<navigation-rule>
 		<from-view-id>*</from-view-id>
 		<navigation-case>
 			<from-outcome>hasiera</from-outcome>
 			<to-view-id>/Hasiera.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>saltzaileHasiera</from-outcome>
+			<to-view-id>/SaltzaileHasiera.xhtml</to-view-id>
 			<redirect />
 		</navigation-case>
 		<navigation-case>
@@ -71,6 +60,16 @@
 		<navigation-case>
 			<from-outcome>erregistratu</from-outcome>
 			<to-view-id>/Erregistratu.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>sortu</from-outcome>
+			<to-view-id>/EskaintzaSortu.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>kontsultatu</from-outcome>
+			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
 			<redirect />
 		</navigation-case>
 	</navigation-rule>

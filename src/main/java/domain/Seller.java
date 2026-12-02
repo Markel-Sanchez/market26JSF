@@ -1,3 +1,7 @@
+/*
+ * Saltzailea domeinu-klasea (JPA entitatea): datu-baseko Seller taula.
+ * Saltzaile bakoitzak bere eskaintzen (Sale) zerrenda du.
+ */
 package domain;
 
 import java.io.File;
@@ -22,11 +26,15 @@ public class Seller implements Serializable {
 	private String name;
 	private String password;
 
+	// Asoziazio bikoa: mappedBy-k esaten du Sale klaseko "seller" atributuak gordetzen
+	// duela erlazioa (Sale taulako gako arrotza), eta ez dela beste taula bat sortzen.
+	// EAGER: saltzailea kargatzean bere eskaintzak ere kargatzen dira.
+	// PERSIST: saltzailea gordetzean bere eskaintza berriak ere gordetzen dira.
 	@OneToMany(targetEntity = Sale.class, mappedBy = "seller", fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	private List<Sale> sales = new ArrayList<Sale>();
 
+	// Hibernatek eraikitzaile hutsa behar du objektuak datu-basetik sortzeko
 	public Seller() {
-		super();
 	}
 
 	public Seller(String email, String name, String password) {
@@ -59,51 +67,20 @@ public class Seller implements Serializable {
 		this.password = password;
 	}
 
-	public List<Sale> getSales() {
-		return sales;
-	}
-
-	public void setSales(List<Sale> sales) {
-		this.sales = sales;
-	}
-
-	public String toString() {
-		return email + ";" + name;
-	}
-
-	/**
-	 * This method creates/adds a sale to a seller
-	 */
 	public Sale addSale(String title, String description, int status, float price, Date pubDate, File file) {
 		Sale sale = new Sale(title, description, status, price, pubDate, file, this);
 		sales.add(sale);
 		return sale;
 	}
 
-	/**
-	 * This method checks if the sale already exists for that seller
-	 */
 	public boolean doesSaleExists(String title) {
 		for (Sale s : sales)
-			if (s.getTitle().compareTo(title) == 0)
+			if (s.getTitle().equals(title))
 				return true;
 		return false;
 	}
 
-	@Override
-	public boolean equals(Object obj) {
-		if (this == obj)
-			return true;
-		if (obj == null)
-			return false;
-		if (getClass() != obj.getClass())
-			return false;
-		Seller other = (Seller) obj;
-		return email != null && email.equals(other.email);
-	}
-
-	@Override
-	public int hashCode() {
-		return email == null ? 0 : email.hashCode();
+	public String toString() {
+		return email + ";" + name;
 	}
 }

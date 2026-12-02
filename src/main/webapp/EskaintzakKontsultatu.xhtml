@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+	Eskaintzak Kontsultatu: izenburuan testu bat duten eskaintza argitaratuak bilatu
+	eta taulan erakusten ditu. "Ikusi" sakatuta, eskaintza osoa EskaintzaIkusi-n.
+-->
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core"
@@ -11,12 +15,15 @@
 		<h:form id="kontsultaForm">
 			<p>
 				<h:inputText id="bilaketa" value="#{kontsultatu.bilaketa}" size="40" />
+				<!-- Ajax: bilaketa eremua bakarrik bidali eta taula eta mezuak bakarrik
+				     eguneratu, orri osoa berriz kargatu gabe -->
 				<h:commandButton styleClass="botoia" value="Bilatu" action="#{kontsultatu.bilatu}">
 					<f:ajax execute="bilaketa" render="taula mezuak" />
 				</h:commandButton>
 			</p>
 
 			<h4>Eskaintzak (sakatu "Ikusi" eskaintza ikusteko)</h4>
+			<!-- var="s": errenkada bakoitzean, zerrendako eskaintza bat -->
 			<p:dataTable id="taula" value="#{kontsultatu.eskaintzak}" var="s"
 				emptyMessage="Ez daude eskaintzak">
 				<p:column headerText="Tituloa">#{s.title}</p:column>
@@ -36,7 +43,8 @@
 			</p:dataTable>
 
 			<p>
-				<h:commandButton styleClass="botoia" value="Itxi" action="hasiera" immediate="true" />
+				<!-- immediate="true": baliozkotzerik gabe nabigatzen du -->
+				<h:commandButton styleClass="botoia" value="Itxi" action="#{saioa.hasiera}" immediate="true" />
 			</p>
 			<h:messages id="mezuak" styleClass="mezuak" />
 		</h:form>

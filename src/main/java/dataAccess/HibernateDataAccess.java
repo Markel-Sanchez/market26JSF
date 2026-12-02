@@ -1,3 +1,7 @@
+/*
+ * Datuen atzipena (DAO) Hibernate eta MariaDB erabiliz. Hemen bakarrik
+ * dago datu-basearekin lan egiten duen kodea (JPQL kontsultak, persist, find...).
+ */
 package dataAccess;
 
 import java.io.File;
@@ -16,14 +20,13 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.NoResultException;
 import jakarta.persistence.TypedQuery;
 
-/**
- * Datuen atzipena Hibernate eta MariaDB erabiliz.
+/*
+ * Metodo guztiek laborategiko eskema bera jarraitzen dute:
+ *   EntityManager berria -> begin -> eragiketak -> commit
+ *   errorea badago -> rollback;  beti amaieran -> close
  */
 public class HibernateDataAccess {
 
-	/**
-	 * Datu-basea hasieratzen du saltzaile eta eskaintza batzuekin, hutsik badago.
-	 */
 	public void initializeDB() {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
@@ -47,10 +50,10 @@ public class HibernateDataAccess {
 
 				seller3.addSale("sukaldeko mahaia", "1.8*0.8, 4 aulkiekin. Prezio finkoa", 3, 45, today, null);
 
+				// Saltzaileak bakarrik gordetzen dira; eskaintzak cascade=PERSIST dela eta
 				em.persist(seller1);
 				em.persist(seller2);
 				em.persist(seller3);
-				System.out.println("Datu-basea hasieratuta");
 			}
 			em.getTransaction().commit();
 		} catch (Exception e) {
@@ -62,15 +65,9 @@ public class HibernateDataAccess {
 		}
 	}
 
-	/**
-	 * Eskaintza bat sortu eta saltzaileari gehitzen dio.
-	 *
-	 * @return sortutako eskaintza, edo null saltzailea existitzen ez bada
-	 */
 	public Sale createSale(String title, String description, int status, float price, Date pubDate,
 			String sellerEmail, File file)
 			throws ParamNullException, MustBeLaterThanTodayException, SaleAlreadyExistException {
-		System.out.println(">> HibernateDataAccess: createSale=> title= " + title + " seller=" + sellerEmail);
 		if (title == null || description == null || pubDate == null || sellerEmail == null)
 			throw new ParamNullException("Datu guztiak bete behar dira");
 		if (pubDate.before(UtilDate.trim(new Date())))
@@ -101,9 +98,6 @@ public class HibernateDataAccess {
 		}
 	}
 
-	/**
-	 * Izenburuan desc testua duten eskaintza guztiak itzultzen ditu.
-	 */
 	public List<Sale> getSales(String desc) {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
@@ -122,14 +116,11 @@ public class HibernateDataAccess {
 		}
 	}
 
-	/**
-	 * Izenburuan desc testua duten eta pubDate egunean edo lehenago argitaratutako
-	 * eskaintzak itzultzen ditu.
-	 */
 	public List<Sale> getPublishedSales(String desc, Date pubDate) {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {
 			em.getTransaction().begin();
+			// "%" + desc + "%": izenburuaren edozein tokitan desc testua duten eskaintzak
 			TypedQuery<Sale> q = em.createQuery(
 					"select s from Sale s where s.title like :desc and s.pubDate <= :data", Sale.class);
 			q.setParameter("desc", "%" + desc + "%");
@@ -146,11 +137,6 @@ public class HibernateDataAccess {
 		}
 	}
 
-	/**
-	 * Email eta pasahitz horiek dituen saltzailea itzultzen du.
-	 *
-	 * @return saltzailea, edo null ez badago
-	 */
 	public Seller login(String email, String password) {
 		EntityManager em = JPAUtil.getEntityManager();
 		Seller result = null;
@@ -163,6 +149,8 @@ public class HibernateDataAccess {
 			result = q.getSingleResult();
 			em.getTransaction().commit();
 		} catch (NoResultException empty) {
+			// getSingleResult()-ek salbuespen hau jaurtitzen du emaitzarik ez badago:
+			// email/pasahitz hori duen saltzailerik ez dago
 			result = null;
 		} catch (Exception e) {
 			if (em.getTransaction().isActive())
@@ -175,11 +163,6 @@ public class HibernateDataAccess {
 		return result;
 	}
 
-	/**
-	 * Saltzaile berri bat gordetzen du datu-basean.
-	 *
-	 * @throws SellerAlreadyExistException email hori duen saltzaile bat badago
-	 */
 	public Seller register(String email, String name, String password) throws SellerAlreadyExistException {
 		EntityManager em = JPAUtil.getEntityManager();
 		try {

@@ -1,19 +1,11 @@
-# Maven / Eclipse build output
+# Maven / Eclipse-k sortutakoak
 target/
 bin/
 build/
-
-# Eclipse server / workspace files
 .metadata/
 *.launch
 
-# ObjectDB runtime database files
-*.temp
-*.temp$
-*.odb
-*.odb$
-
-# OS / editor junk
+# Sistema eta editoreen fitxategiak
 .DS_Store
 Thumbs.db
 *.log
@@ -24,6 +16,3 @@ Thumbs.db
 
 # Erabiltzaileek igotako argazkiak
 src/main/resources/images/
-
-# ObjectDB-ren log-ak
-log/

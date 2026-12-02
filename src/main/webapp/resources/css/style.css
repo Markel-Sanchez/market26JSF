@@ -1,25 +1,142 @@
-body {
-	font-family: Verdana, sans-serif;
-	margin: 20px;
+/*
+ * Aplikazio osoaren estiloa (Txantiloia.xhtml-k kargatzen du), Java Swing-eko
+ * "Metal / Ocean" itxuraren antzera: leihoa, menua, panelak, botoiak eta taulak.
+ */
+
+html body {
+	margin: 0;
+	padding: 24px 16px;
+	background: #d8dde3;
+	color: #333333;
+	font-family: Tahoma, "Segoe UI", Verdana, sans-serif;
+	font-size: 13px;
+}
+
+/* Leihoa: goiburua (titulu-barra), edukia eta orri-oina (egoera-barra) */
+.goiburua,
+.edukia,
+.orri-oina {
+	box-sizing: border-box;
+	max-width: 980px;
+	margin: 0 auto;
+	border: 1px solid #7a8a99;
 }
 
 .goiburua {
-	border-bottom: 1px solid #ccc;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 6px 12px;
+	background: linear-gradient(#dde8f3, #b8cfe5);
+	border-bottom-color: #a3b8cc;
+}
+
+.goiburua h1 {
+	margin: 0;
+	font-size: 14px;
+	font-weight: bold;
+	letter-spacing: 0.5px;
+}
+
+.erabiltzailea {
+	font-size: 12px;
 }
 
 .edukia {
 	display: flex;
-	gap: 30px;
-	margin: 20px 0;
+	align-items: flex-start;
+	gap: 16px;
+	padding: 20px 16px;
+	background: #eeeeee;
+	border-top: none;
+	border-bottom: none;
 }
 
-.menua a {
+.orri-oina {
+	padding: 4px 12px;
+	background: #e3e3e3;
+	border-top-color: #a3b8cc;
+	color: #555555;
+	font-size: 11px;
+}
+
+/* Menua: JList baten antzera */
+.menua {
+	flex: none;
+	width: 190px;
+	background: #ffffff;
+	border: 1px solid #7a8a99;
+}
+
+.menua h4 {
+	margin: 0;
+	padding: 5px 10px;
+	background: linear-gradient(#ffffff, #dde8f3);
+	border-bottom: 1px solid #a3b8cc;
+	font-size: 12px;
+}
+
+.menua form {
+	margin: 0;
+}
+
+.menua .botoia {
 	display: block;
-	margin-bottom: 6px;
+	width: 100%;
+	margin: 0;
+	padding: 7px 10px;
+	background: #ffffff;
+	border: none;
+	border-bottom: 1px solid #eeeeee;
+	border-radius: 0;
+	text-align: left;
 }
 
+.menua .botoia:hover {
+	background: #b8cfe5;
+}
+
+/* Gorputza: "titled border" duen panela. h2 izenburua panelaren ertzaren gainean
+   kokatzen da (position: absolute) eta atzeko kolorearekin ertzaren lerroa ezkutatzen du */
 .gorputza {
+	position: relative;
 	flex: 1;
+	min-width: 0;
+	margin-top: 8px;
+	padding: 22px 18px 18px;
+	border: 1px solid #a3b8cc;
+}
+
+.gorputza h2 {
+	position: absolute;
+	top: -0.75em;
+	left: 10px;
+	margin: 0;
+	padding: 0 6px;
+	background: #eeeeee;
+	color: #335a8a;
+	font-size: 13px;
+	font-weight: bold;
+}
+
+.gorputza h4 {
+	margin: 18px 0 6px;
+	color: #555555;
+	font-size: 12px;
+	font-weight: normal;
+}
+
+.gorputza form {
+	margin: 0;
+}
+
+.gorputza p {
+	margin: 14px 0 0;
+}
+
+/* Formularioak: etiketak eskuinean lerrokatuta (GridBagLayout) */
+.formularioa {
+	border-collapse: collapse;
 }
 
 .formularioa td {
@@ -27,26 +144,171 @@ body {
 	vertical-align: top;
 }
 
+.formularioa td:first-child {
+	padding-top: 7px;
+	text-align: right;
+	white-space: nowrap;
+}
+
+input[type="text"],
+input[type="password"],
+textarea,
+select {
+	box-sizing: border-box;
+	padding: 3px 5px;
+	background: #ffffff;
+	border: 1px solid #7a8a99;
+	border-radius: 0;
+	color: #333333;
+	font-family: inherit;
+	font-size: 13px;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+	outline: none;
+	border-color: #6382bf;
+	box-shadow: 0 0 0 1px #b8cfe5;
+}
+
+input[type="file"] {
+	font-family: inherit;
+	font-size: 12px;
+}
+
+/* Botoiak: JButton (Ocean gradientea) */
+.botoia {
+	margin: 0 6px 0 0;
+	padding: 4px 14px;
+	background: linear-gradient(#ffffff, #dde8f3 55%, #b8cfe5);
+	border: 1px solid #7a8a99;
+	border-radius: 2px;
+	color: #333333;
+	font-family: inherit;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.botoia:hover {
+	border-color: #6382bf;
+	background: linear-gradient(#ffffff, #e8f0f8 55%, #c8dbee);
+}
+
+.botoia:active {
+	background: #b8cfe5;
+}
+
+.botoia:focus-visible {
+	outline: 1px dotted #333333;
+	outline-offset: -4px;
+}
+
 .hasiera-botoiak .botoia {
 	display: block;
-	margin-bottom: 10px;
+	width: 240px;
+	margin-bottom: 8px;
+	padding: 7px 14px;
 }
 
+/* Mezuak */
 .errorea {
-	color: red;
+	color: #c00000;
+	font-size: 12px;
 }
 
-.mezuak {
-	color: blue;
+p.errorea {
+	margin: 0;
+	padding: 8px 10px;
+	background: #fff6f6;
+	border: 1px solid #e0b4b4;
+	font-size: 13px;
+}
+
+ul.mezuak {
+	margin: 14px 0 0;
+	padding: 6px 10px;
+	list-style: none;
+	background: #f4f8fc;
+	border: 1px solid #a3b8cc;
+	color: #1f3a5f;
+}
+
+.mezuak:empty {
+	display: none;
 }
 
 .argazkia {
 	width: 160px;
 	height: 160px;
+	padding: 2px;
+	background: #ffffff;
+	border: 1px solid #7a8a99;
+	object-fit: contain;
 }
 
-.orri-oina {
-	text-align: center;
-	color: gray;
+/* PrimeFaces: taula JTable baten antzera. Selektore luzeak ("body main.gorputza ...")
+   PrimeFaces-en gaiaren estiloen gainetik egoteko dira; bestela ez lirateke aplikatuko */
+body main.gorputza .ui-widget {
+	font-family: inherit;
+	font-size: 13px;
+}
+
+body main.gorputza .ui-datatable table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+body main.gorputza .ui-datatable thead > tr > th {
+	padding: 4px 8px;
+	background: linear-gradient(#ffffff, #dde8f3);
+	border: 1px solid #a3b8cc;
+	color: #333333;
+	font-weight: bold;
+	text-align: left;
+}
+
+body main.gorputza .ui-datatable tbody > tr > td {
+	padding: 3px 8px;
+	background: #ffffff;
+	border: 1px solid #d4dce5;
+	color: #333333;
+}
+
+body main.gorputza .ui-datatable tbody > tr:nth-child(even) > td {
+	background: #f7f9fb;
+}
+
+body main.gorputza .ui-datatable tbody > tr:hover > td {
+	background: #e8f0f8;
+}
+
+body main.gorputza .ui-datatable .botoia {
+	padding: 2px 10px;
+}
+
+/* PrimeFaces: egutegia */
+body main.gorputza .ui-datepicker {
 	font-size: 12px;
+}
+
+body main.gorputza .ui-datepicker-inline {
+	border: 1px solid #7a8a99;
+	border-radius: 0;
+}
+
+body main.gorputza .ui-datepicker .ui-state-active {
+	background: #6382bf;
+	color: #ffffff;
+}
+
+@media (max-width: 700px) {
+	.edukia {
+		flex-direction: column;
+	}
+
+	.menua {
+		width: 100%;
+	}
 }

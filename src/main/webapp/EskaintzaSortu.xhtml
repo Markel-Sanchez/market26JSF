@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+	Eskaintza Sortu: saioa hasi duen saltzaileak eskaintza berri bat sortzen du
+	(titulua, deskripzioa, prezioa, egoera, argitarapen eguna eta argazkia).
+-->
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core"
@@ -8,7 +12,9 @@
 	<ui:define name="izenburua">Eskaintza sortu</ui:define>
 	<ui:define name="gorputza">
 		<h2>Sortu Eskaintza</h2>
+		<!-- multipart/form-data: fitxategiak (argazkia) bidaltzeko beharrezkoa -->
 		<h:form id="sortuForm" enctype="multipart/form-data">
+			<!-- Errenkada bakoitza: etiketa | eremua | eremu horren errore-mezua (h:message) -->
 			<table class="formularioa">
 				<tr>
 					<td>Tituloa:</td>
@@ -24,6 +30,7 @@
 				</tr>
 				<tr>
 					<td>Prezioa:</td>
+					<!-- converterMessage: testua ez bada zenbaki bat; validatorMessage: 0.01 baino txikiagoa -->
 					<td><h:inputText id="prezioa" value="#{sortu.prezioa}" size="10"
 							required="true" requiredMessage="Prezioa derrigorrezkoa da"
 							converterMessage="Prezioa zenbaki bat izan behar da"
@@ -34,14 +41,14 @@
 				</tr>
 				<tr>
 					<td>Egoera:</td>
-					<td><h:selectOneMenu id="egoera" value="#{sortu.egoera}"
-							validatorMessage="Egoera ez da zuzena" converterMessage="Egoera ez da zuzena">
+					<td><h:selectOneMenu id="egoera" value="#{sortu.egoera}">
 							<f:selectItems value="#{sortu.egoerak}" />
 						</h:selectOneMenu></td>
 					<td><h:message for="egoera" styleClass="errorea" /></td>
 				</tr>
 				<tr>
 					<td>Argitarapen eguna:</td>
+					<!-- PrimeFaces-en egutegia: mindate-k gaur baino lehenagoko egunak desgaitzen ditu -->
 					<td><p:datePicker id="data" value="#{sortu.data}" pattern="yyyy/MM/dd"
 							mindate="#{sortu.gaur}" inline="true"
 							required="true" requiredMessage="Data aukeratu behar da"
@@ -57,9 +64,11 @@
 			</table>
 			<p>
 				<h:commandButton styleClass="botoia" value="Sortu Eskaintza" action="#{sortu.sortu}" />
+				<!-- immediate="true": formularioa baliozkotu gabe ateratzeko -->
 				<h:commandButton styleClass="botoia" value="Itxi" action="#{sortu.itxi}" immediate="true" />
 			</p>
-			<h:messages id="mezuak" globalOnly="true" styleClass="mezuak" />
+			<!-- globalOnly: bean-eko mezuak bakarrik (eremuenak h:message-k erakusten ditu) -->
+			<h:messages globalOnly="true" styleClass="mezuak" />
 		</h:form>
 	</ui:define>
 </ui:composition>

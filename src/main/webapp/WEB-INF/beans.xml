@@ -1,3 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+	CDI-ren deskriptorea: fitxategi hau egoteak CDI aktibatzen du, eta "all" aukerarekin
+	klase guztiak hartzen dira kontuan bean gisa (@Named, @Inject...).
+-->
 <beans xmlns="https://jakarta.ee/xml/ns/jakartaee" version="4.0" bean-discovery-mode="all">
 </beans>

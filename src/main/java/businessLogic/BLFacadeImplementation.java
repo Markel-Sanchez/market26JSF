@@ -1,3 +1,7 @@
+/*
+ * Negozioaren logikaren inplementazioa. Eragiketa bakoitza datuen atzipen
+ * klaseari (HibernateDataAccess) pasatzen dio; objectDB-ren DataAccess-en ordez.
+ */
 package businessLogic;
 
 import java.awt.Image;
@@ -16,22 +20,11 @@ import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
 import exceptions.SellerAlreadyExistException;
 
-/**
- * It implements the business logic using Hibernate (HibernateDataAccess).
- */
 public class BLFacadeImplementation implements BLFacade {
 
-	private static final String basePath = "src/main/resources/images/";
-
-	HibernateDataAccess dbManager;
-
-	public BLFacadeImplementation() {
-		System.out.println("Creating BLFacadeImplementation instance");
-		dbManager = new HibernateDataAccess();
-	}
+	private HibernateDataAccess dbManager;
 
 	public BLFacadeImplementation(HibernateDataAccess da) {
-		System.out.println("Creating BLFacadeImplementation instance with DataAccess parameter");
 		dbManager = da;
 	}
 
@@ -54,13 +47,11 @@ public class BLFacadeImplementation implements BLFacade {
 	}
 
 	public Image downloadImage(String imageName) {
-		File image = new File(basePath + imageName);
 		try {
-			return ImageIO.read(image);
+			return ImageIO.read(new File("src/main/resources/images/" + imageName));
 		} catch (IOException e) {
-			e.printStackTrace();
+			return null;
 		}
-		return null;
 	}
 
 	public Seller login(String email, String password) {

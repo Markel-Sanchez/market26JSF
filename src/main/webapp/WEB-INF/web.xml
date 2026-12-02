@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Web aplikazioaren konfigurazioa (Tomcat-ek irakurtzen du abiaraztean): JSF-ren
+	servlet-a, CDI (Weld) eta aplikazioa irekitzean erakusten den lehenengo orria.
+-->
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
@@ -6,12 +10,12 @@
 
 	<display-name>MarketJSF</display-name>
 
-	<!-- Faces Servlet-eko konfigurazioa -->
+	<!-- .xhtml amaitzen den eskaera guztiak JSF-k (Faces Servlet) prozesatzen ditu -->
 	<servlet>
 		<servlet-name>Faces Servlet</servlet-name>
 		<servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
 		<load-on-startup>1</load-on-startup>
-		<!-- Argazkiak igotzeko (h:inputFile) -->
+		<!-- Fitxategiak igo ahal izateko (h:inputFile), gehienez 10 MB -->
 		<multipart-config>
 			<max-file-size>10485760</max-file-size>
 		</multipart-config>
@@ -22,28 +26,28 @@
 		<url-pattern>*.xhtml</url-pattern>
 	</servlet-mapping>
 
-	<!-- CDI (Weld) -->
+	<!-- Weld: @Named, @SessionScoped eta @Inject funtzionatzeko (Tomcat-ek ez dakar CDI) -->
 	<listener>
 		<listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
 	</listener>
-
-	<context-param>
-		<param-name>jakarta.faces.DEFAULT_SUFFIX</param-name>
-		<param-value>.xhtml</param-value>
-	</context-param>
 
 	<context-param>
 		<param-name>jakarta.faces.PROJECT_STAGE</param-name>
 		<param-value>Development</param-value>
 	</context-param>
 
-	<!-- PrimeFaces-ek ez du euskarazko locale-rik (Txantiloia.xhtml-n dago) -->
+	<!-- .xhtml fitxategietako iruzkinak ez bidali nabigatzailera -->
+	<context-param>
+		<param-name>jakarta.faces.FACELETS_SKIP_COMMENTS</param-name>
+		<param-value>true</param-value>
+	</context-param>
+
+	<!-- Egutegiaren euskarazko testuak Txantiloia.xhtml-n daude, ez PrimeFaces-en fitxategi batean -->
 	<context-param>
 		<param-name>primefaces.CLIENT_SIDE_LOCALISATION</param-name>
 		<param-value>false</param-value>
 	</context-param>
 
-	<!-- Hasierako JSFa -->
 	<welcome-file-list>
 		<welcome-file>Hasiera.xhtml</welcome-file>
 	</welcome-file-list>

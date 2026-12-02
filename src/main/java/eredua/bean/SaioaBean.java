@@ -1,3 +1,7 @@
+/*
+ * "Saioa Hasi" erabilpen kasuaren bean-a (Login.xhtml). Saioa hasi duen saltzailea
+ * gordetzen du saio osorako, eta zein hasiera-orritara itzuli erabakitzen du.
+ */
 package eredua.bean;
 
 import java.io.Serializable;
@@ -9,9 +13,6 @@ import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
-/**
- * "Saioa Hasi" erabilpen kasuaren bean-a. Saioa hasi duen saltzailea gordetzen du.
- */
 @Named("saioa")
 @SessionScoped
 public class SaioaBean implements Serializable {
@@ -21,6 +22,8 @@ public class SaioaBean implements Serializable {
 	private String pasahitza;
 	private Seller saltzailea;
 
+	// Itzultzen den testua ("ok" / "error") faces-config.xml-ko nabigazio-erregelek
+	// erabiltzen dute hurrengo orria aukeratzeko
 	public String egiaztatu() {
 		BLFacade facadeBL = FacadeBean.getBusinessLogic();
 		if (facadeBL == null) {
@@ -34,6 +37,13 @@ public class SaioaBean implements Serializable {
 			return "error";
 		saltzailea = seller;
 		return "ok";
+	}
+
+	// Saioa hasita badago saltzailearen hasiera-orrira, bestela hasiera-orri orokorrera
+	public String hasiera() {
+		if (saltzailea == null)
+			return "hasiera";
+		return "saltzaileHasiera";
 	}
 
 	public String saioaItxi() {

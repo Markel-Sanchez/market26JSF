@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+	Saioa Hasi: email-a eta pasahitza eskatzen ditu. Ondo badaude SaltzaileHasiera-ra
+	joaten da, bestela LoginErrorea-ra (ikusi faces-config.xml).
+-->
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core"
@@ -11,6 +15,7 @@
 			<table class="formularioa">
 				<tr>
 					<td>Email-a:</td>
+					<!-- Adierazpen erregularra: testua@testua.luzapena formatua -->
 					<td><h:inputText id="email" value="#{saioa.email}" size="30"
 							required="true" requiredMessage="Email-a derrigorrezkoa da"
 							validatorMessage="Email-a ez da zuzena">

@@ -1,4 +1,8 @@
 <!DOCTYPE html>
+<!--
+	Eskaintzak Kontsultatu-ko taulan aukeratutako eskaintzaren xehetasunak
+	eta argazkia (argazkia IrudiServlet-ek ematen du, /irudiak/ URLan).
+-->
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core"
@@ -13,6 +17,7 @@
 					<td>Tituloa:</td>
 					<td><h:outputText value="#{kontsultatu.aukeratua.title}" /></td>
 					<td rowspan="6">
+						<!-- rendered: eskaintzak argazkirik ez badu, irudia ez da erakusten -->
 						<h:graphicImage styleClass="argazkia" rendered="#{kontsultatu.aukeratua.file ne null}"
 							value="/irudiak/#{kontsultatu.aukeratua.file}" alt="#{kontsultatu.aukeratua.title}" />
 					</td>

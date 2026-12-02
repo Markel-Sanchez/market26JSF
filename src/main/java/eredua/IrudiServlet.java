@@ -1,3 +1,7 @@
+/*
+ * Eskaintzen argazkiak nabigatzaileari bidaltzen dizkion servlet-a (/irudiak/izena).
+ * Argazkiak ez daude web aplikazioaren barruan, src/main/resources/images karpetan baizik.
+ */
 package eredua;
 
 import java.io.File;
@@ -9,31 +13,26 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-/**
- * Eskaintzen argazkiak erakusten ditu (/irudiak/izena). Sale klaseak
- * "src/main/resources/images/" karpetan gordetzen ditu.
- */
+// EskaintzaIkusi.xhtml-ko h:graphicImage-k /irudiak/argazkia.png eskatzen du;
+// URL hori servlet honek erantzuten du, fitxategia irakurri eta bidaliz.
 @WebServlet("/irudiak/*")
 public class IrudiServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-	private static final String IRUDIEN_KARPETA = "src/main/resources/images/";
-
 	@Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-		String bidea = req.getPathInfo();
-		if (bidea == null || bidea.length() <= 1) {
+		if (req.getPathInfo() == null) {
 			resp.sendError(HttpServletResponse.SC_NOT_FOUND);
 			return;
 		}
-		String izena = new File(bidea).getName();
-		File fitxategia = new File(IRUDIEN_KARPETA, izena);
+		// getName(): fitxategiaren izena bakarrik hartu ("../" bezalako bideak ekiditeko)
+		String izena = new File(req.getPathInfo()).getName();
+		File fitxategia = new File("src/main/resources/images/", izena);
 		if (!fitxategia.isFile()) {
 			resp.sendError(HttpServletResponse.SC_NOT_FOUND);
 			return;
 		}
 		resp.setContentType("image/png");
-		resp.setContentLengthLong(fitxategia.length());
 		Files.copy(fitxategia.toPath(), resp.getOutputStream());
 	}
 }
