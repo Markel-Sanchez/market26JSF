@@ -9,6 +9,7 @@ import java.util.Date;
 import java.util.List;
 
 import configuration.UtilDate;
+import domain.Iruzkina;
 import domain.Sale;
 import domain.Seller;
 import eredua.JPAUtil;
@@ -39,12 +40,12 @@ public class HibernateDataAccess {
 
 				Date today = UtilDate.trim(new Date());
 
-				seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 2, 10, today, null);
+				Sale baloia = seller1.addSale("futbol baloia", "oso polita, gutxi erabilita", 2, 10, today, null);
 				seller1.addSale("salomon mendiko botak", "44 zenbakia, 3 ateraldi", 2, 20, today, null);
 				seller1.addSale("samsung 42\" telebista", "berria, erabili gabe", 1, 175, today, null);
 
 				seller2.addSale("imac 27", "7 urte, dena ondo dabil", 1, 200, today, null);
-				seller2.addSale("iphone 17", "oso gutxi erabilita", 2, 400, today, null);
+				Sale iphone = seller2.addSale("iphone 17", "oso gutxi erabilita", 2, 400, today, null);
 				seller2.addSale("orbea mendiko bizikleta", "29\" 10 urte, mantenua behar du", 3, 225, today, null);
 				seller2.addSale("polar kilor erlojua", "Vantage M, ondo dago", 3, 30, today, null);
 
@@ -54,6 +55,10 @@ public class HibernateDataAccess {
 				em.persist(seller1);
 				em.persist(seller2);
 				em.persist(seller3);
+
+				em.persist(new Iruzkina("Ane Gaztañaga", 5, "Saltzaile jatorra, dena ondo", today, baloia));
+				em.persist(new Iruzkina("Test Seller", 3, "Ondo, baina garestitxoa", today, baloia));
+				em.persist(new Iruzkina("Aitor Fernandez", 4, "Esan bezala zegoen", today, iphone));
 			}
 			em.getTransaction().commit();
 		} catch (Exception e) {
@@ -150,7 +155,9 @@ public class HibernateDataAccess {
 			em.getTransaction().commit();
 		} catch (NoResultException empty) {
 			// getSingleResult()-ek salbuespen hau jaurtitzen du emaitzarik ez badago:
-			// email/pasahitz hori duen saltzailerik ez dago
+			// email/pasahitz hori duen saltzailerik ez dago. Transakzioa itxi behar da;
+			// bestela konexioa ez da askatzen eta hurrengo eragiketek ez dute konexiorik izango
+			em.getTransaction().rollback();
 			result = null;
 		} catch (Exception e) {
 			if (em.getTransaction().isActive())
@@ -175,6 +182,48 @@ public class HibernateDataAccess {
 			em.persist(seller);
 			em.getTransaction().commit();
 			return seller;
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive())
+				em.getTransaction().rollback();
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+
+	public Iruzkina iruzkinaGehitu(Integer saleNumber, String egilea, int puntuazioa, String testua) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			Sale sale = em.find(Sale.class, saleNumber);
+			if (sale == null) {
+				em.getTransaction().commit();
+				return null;
+			}
+			Iruzkina iruzkina = new Iruzkina(egilea, puntuazioa, testua, new Date(), sale);
+			em.persist(iruzkina);
+			em.getTransaction().commit();
+			return iruzkina;
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive())
+				em.getTransaction().rollback();
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
+
+	public List<Iruzkina> getIruzkinak(Integer saleNumber) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			TypedQuery<Iruzkina> q = em.createQuery(
+					"select i from Iruzkina i where i.sale.saleNumber = :zenbakia order by i.data desc",
+					Iruzkina.class);
+			q.setParameter("zenbakia", saleNumber);
+			List<Iruzkina> result = q.getResultList();
+			em.getTransaction().commit();
+			return result;
 		} catch (RuntimeException e) {
 			if (em.getTransaction().isActive())
 				em.getTransaction().rollback();

@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <!--
 	Eskaintzak Kontsultatu-ko taulan aukeratutako eskaintzaren xehetasunak
-	eta argazkia (argazkia IrudiServlet-ek ematen du, /irudiak/ URLan).
+	eta argazkia (argazkia IrudiServlet-ek ematen du, /irudiak/ URLan), eta bere iruzkinak.
 -->
 <html xmlns="http://www.w3.org/1999/xhtml"
 	xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core"
-	xmlns:ui="jakarta.faces.facelets">
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:p="primefaces">
 <ui:composition template="/WEB-INF/facelets/templates/Txantiloia.xhtml">
 	<ui:define name="izenburua">Eskaintza ikusi</ui:define>
 	<ui:define name="gorputza">
@@ -50,7 +51,46 @@
 			<p>
 				<h:commandButton styleClass="botoia" value="Itzuli" action="kontsultatu" immediate="true" />
 			</p>
-			<h:messages styleClass="mezuak" />
+		</h:form>
+
+		<h4>Iruzkinak</h4>
+		<p:dataTable value="#{iruzkina.iruzkinak}" var="i" emptyMessage="Ez dago iruzkinik oraindik">
+			<p:column headerText="Egilea">#{i.egilea}</p:column>
+			<p:column headerText="Balorazioa">#{i.izarrak}</p:column>
+			<p:column headerText="Iruzkina">#{i.testua}</p:column>
+			<p:column headerText="Data">
+				<h:outputText value="#{i.data}">
+					<f:convertDateTime pattern="dd-MM-yyyy" />
+				</h:outputText>
+			</p:column>
+		</p:dataTable>
+
+		<!-- Saioa hasita dutenek bakarrik ikusten dute iruzkinak idazteko formularioa -->
+		<h:form id="iruzkinaForm" rendered="#{saioa.saioaHasita}">
+			<h4>Iruzkina idatzi</h4>
+			<table class="formularioa">
+				<tr>
+					<td>Balorazioa:</td>
+					<td><h:selectOneMenu value="#{iruzkina.puntuazioa}">
+							<f:selectItem itemValue="5" itemLabel="★★★★★" />
+							<f:selectItem itemValue="4" itemLabel="★★★★☆" />
+							<f:selectItem itemValue="3" itemLabel="★★★☆☆" />
+							<f:selectItem itemValue="2" itemLabel="★★☆☆☆" />
+							<f:selectItem itemValue="1" itemLabel="★☆☆☆☆" />
+						</h:selectOneMenu></td>
+					<td></td>
+				</tr>
+				<tr>
+					<td>Iruzkina:</td>
+					<td><h:inputText id="testua" value="#{iruzkina.testua}" size="50" maxlength="255"
+							required="true" requiredMessage="Iruzkinaren testua derrigorrezkoa da" /></td>
+					<td><h:message for="testua" styleClass="errorea" /></td>
+				</tr>
+			</table>
+			<p>
+				<h:commandButton styleClass="botoia" value="Iruzkina gehitu" action="#{iruzkina.gehitu}" />
+			</p>
+			<h:messages globalOnly="true" styleClass="mezuak" />
 		</h:form>
 	</ui:define>
 </ui:composition>

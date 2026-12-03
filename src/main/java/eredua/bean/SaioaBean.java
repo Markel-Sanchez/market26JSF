@@ -31,11 +31,11 @@ public class SaioaBean implements Serializable {
 					"Negozioaren logika ez dago eskuragarri (begiratu datu-basea)", null));
 			return null;
 		}
-		Seller seller = facadeBL.login(email, pasahitza);
+		// Login okerra bada (null), aurreko saioa ere ixten da
+		saltzailea = facadeBL.login(email, pasahitza);
 		pasahitza = null;
-		if (seller == null)
+		if (saltzailea == null)
 			return "error";
-		saltzailea = seller;
 		return "ok";
 	}
 

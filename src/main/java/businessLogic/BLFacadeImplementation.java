@@ -13,6 +13,7 @@ import java.util.List;
 import javax.imageio.ImageIO;
 
 import dataAccess.HibernateDataAccess;
+import domain.Iruzkina;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
@@ -60,5 +61,13 @@ public class BLFacadeImplementation implements BLFacade {
 
 	public Seller register(String email, String name, String password) throws SellerAlreadyExistException {
 		return dbManager.register(email, name, password);
+	}
+
+	public Iruzkina iruzkinaGehitu(Integer saleNumber, String egilea, int puntuazioa, String testua) {
+		return dbManager.iruzkinaGehitu(saleNumber, egilea, puntuazioa, testua);
+	}
+
+	public List<Iruzkina> getIruzkinak(Integer saleNumber) {
+		return dbManager.getIruzkinak(saleNumber);
 	}
 }

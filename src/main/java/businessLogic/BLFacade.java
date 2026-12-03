@@ -9,6 +9,7 @@ import java.io.File;
 import java.util.Date;
 import java.util.List;
 
+import domain.Iruzkina;
 import domain.Sale;
 import domain.Seller;
 import exceptions.MustBeLaterThanTodayException;
@@ -35,4 +36,8 @@ public interface BLFacade {
 	public Seller login(String email, String password);
 
 	public Seller register(String email, String name, String password) throws SellerAlreadyExistException;
+
+	public Iruzkina iruzkinaGehitu(Integer saleNumber, String egilea, int puntuazioa, String testua);
+
+	public List<Iruzkina> getIruzkinak(Integer saleNumber);
 }
