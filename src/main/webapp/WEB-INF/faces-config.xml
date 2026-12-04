@@ -31,6 +31,15 @@
 	</navigation-rule>
 
 	<navigation-rule>
+		<from-view-id>/SaltzaileHasiera.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>itxi</from-outcome>
+			<to-view-id>/SaioaItxi.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+	</navigation-rule>
+
+	<navigation-rule>
 		<from-view-id>/EskaintzakKontsultatu.xhtml</from-view-id>
 		<navigation-case>
 			<from-outcome>ikusi</from-outcome>

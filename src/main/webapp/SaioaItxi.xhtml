@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!--
+	Saioa itxi baino lehen berrespena eskatzen du: "Bai" sakatuta saioa ixten da
+	eta hasiera-orrira doa; "Ez" sakatuta saltzailearen hasiera-orrira itzultzen da.
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets">
+<ui:composition template="/WEB-INF/facelets/templates/Txantiloia.xhtml">
+	<ui:define name="izenburua">Saioa itxi</ui:define>
+	<ui:define name="gorputza">
+		<h2>Saioa itxi</h2>
+		<h:form id="saioaItxiForm">
+			<p>
+				<h:outputText value="#{saioa.saltzailea.name}" />, ziur zaude saioa itxi nahi duzula?
+			</p>
+			<p>
+				<h:commandButton styleClass="botoia" value="Bai" action="#{saioa.saioaItxi}" />
+				<h:commandButton styleClass="botoia" value="Ez" action="saltzaileHasiera" />
+			</p>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>
