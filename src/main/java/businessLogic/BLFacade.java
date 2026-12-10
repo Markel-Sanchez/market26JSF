@@ -40,4 +40,6 @@ public interface BLFacade {
 	public Iruzkina iruzkinaGehitu(Integer saleNumber, String egilea, int puntuazioa, String testua);
 
 	public List<Iruzkina> getIruzkinak(Integer saleNumber);
+
+	public Seller gogokoaAldatu(String sellerEmail, Integer saleNumber);
 }

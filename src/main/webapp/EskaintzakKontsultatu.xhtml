@@ -26,7 +26,9 @@
 			<!-- var="s": errenkada bakoitzean, zerrendako eskaintza bat -->
 			<p:dataTable id="taula" value="#{kontsultatu.eskaintzak}" var="s"
 				emptyMessage="Ez daude eskaintzak">
-				<p:column headerText="Tituloa">#{s.title}</p:column>
+				<p:column headerText="Tituloa">
+					<h:outputText value="★ " styleClass="izarra" rendered="#{saioa.isGogokoa(s)}" />#{s.title}
+				</p:column>
 				<p:column headerText="Prezioa">
 					<h:outputText value="#{s.price}">
 						<f:convertNumber minFractionDigits="2" maxFractionDigits="2" />

@@ -121,6 +121,21 @@ public class Sale implements Serializable {
 		return fileName;
 	}
 
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (!(obj instanceof Sale))
+			return false;
+		Sale other = (Sale) obj;
+		return saleNumber != null && saleNumber.equals(other.saleNumber);
+	}
+
+	@Override
+	public int hashCode() {
+		return saleNumber != null ? saleNumber.hashCode() : 0;
+	}
+
 	public String toString() {
 		return saleNumber + ";" + title + ";" + price;
 	}

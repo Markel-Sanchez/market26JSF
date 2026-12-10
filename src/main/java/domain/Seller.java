@@ -14,6 +14,8 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 
 @Entity
@@ -32,6 +34,11 @@ public class Seller implements Serializable {
 	// PERSIST: saltzailea gordetzean bere eskaintza berriak ere gordetzen dira.
 	@OneToMany(targetEntity = Sale.class, mappedBy = "seller", fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
 	private List<Sale> sales = new ArrayList<Sale>();
+
+	// Erabiltzailearen produktu gogokoen zerrenda
+	@ManyToMany(fetch = FetchType.EAGER)
+	@JoinTable(name = "gogokoak")
+	private List<Sale> gogokoak = new ArrayList<Sale>();
 
 	// Hibernatek eraikitzaile hutsa behar du objektuak datu-basetik sortzeko
 	public Seller() {
@@ -78,6 +85,34 @@ public class Seller implements Serializable {
 			if (s.getTitle().equals(title))
 				return true;
 		return false;
+	}
+
+	public List<Sale> getGogokoak() {
+		return gogokoak;
+	}
+
+	public void setGogokoak(List<Sale> gogokoak) {
+		this.gogokoak = gogokoak;
+	}
+
+	public boolean isGogokoa(Sale sale) {
+		if (sale == null || sale.getSaleNumber() == null || gogokoak == null)
+			return false;
+		for (Sale s : gogokoak)
+			if (sale.getSaleNumber().equals(s.getSaleNumber()))
+				return true;
+		return false;
+	}
+
+	public void gehituGogokoa(Sale sale) {
+		if (!isGogokoa(sale))
+			gogokoak.add(sale);
+	}
+
+	public void kenduGogokoa(Sale sale) {
+		if (sale == null || sale.getSaleNumber() == null || gogokoak == null)
+			return;
+		gogokoak.removeIf(s -> sale.getSaleNumber().equals(s.getSaleNumber()));
 	}
 
 	public String toString() {

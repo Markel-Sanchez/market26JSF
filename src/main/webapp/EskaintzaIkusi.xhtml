@@ -16,7 +16,11 @@
 			<table class="formularioa">
 				<tr>
 					<td>Tituloa:</td>
-					<td><h:outputText value="#{kontsultatu.aukeratua.title}" /></td>
+					<td>
+						<h:outputText value="★ " styleClass="izarra"
+							rendered="#{saioa.isGogokoa(kontsultatu.aukeratua)}" />
+						<h:outputText value="#{kontsultatu.aukeratua.title}" />
+					</td>
 					<td rowspan="6">
 						<!-- rendered: eskaintzak argazkirik ez badu, irudia ez da erakusten -->
 						<h:graphicImage styleClass="argazkia" rendered="#{kontsultatu.aukeratua.file ne null}"
@@ -49,6 +53,9 @@
 				</tr>
 			</table>
 			<p>
+				<h:commandButton styleClass="botoia"
+					value="#{saioa.isGogokoa(kontsultatu.aukeratua) ? '★ Gogokoetatik kendu' : '☆ Gogokoetan gorde'}"
+					action="#{kontsultatu.gogokoaAldatu}" rendered="#{saioa.saioaHasita}" />
 				<h:commandButton styleClass="botoia" value="Itzuli" action="kontsultatu" immediate="true" />
 			</p>
 		</h:form>

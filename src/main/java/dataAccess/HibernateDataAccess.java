@@ -232,4 +232,30 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
+
+	public Seller gogokoaAldatu(String sellerEmail, Integer saleNumber) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			Seller seller = em.find(Seller.class, sellerEmail);
+			Sale sale = em.find(Sale.class, saleNumber);
+			if (seller == null || sale == null) {
+				em.getTransaction().commit();
+				return seller;
+			}
+			if (seller.isGogokoa(sale)) {
+				seller.kenduGogokoa(sale);
+			} else {
+				seller.gehituGogokoa(sale);
+			}
+			em.getTransaction().commit();
+			return seller;
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive())
+				em.getTransaction().rollback();
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
 }

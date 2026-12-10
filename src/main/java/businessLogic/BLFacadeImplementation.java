@@ -70,4 +70,8 @@ public class BLFacadeImplementation implements BLFacade {
 	public List<Iruzkina> getIruzkinak(Integer saleNumber) {
 		return dbManager.getIruzkinak(saleNumber);
 	}
+
+	public Seller gogokoaAldatu(String sellerEmail, Integer saleNumber) {
+		return dbManager.gogokoaAldatu(sellerEmail, saleNumber);
+	}
 }

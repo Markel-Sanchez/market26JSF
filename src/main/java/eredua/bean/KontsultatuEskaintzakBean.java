@@ -12,9 +12,11 @@ import java.util.List;
 import businessLogic.BLFacade;
 import configuration.UtilDate;
 import domain.Sale;
+import domain.Seller;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
+import jakarta.inject.Inject;
 import jakarta.inject.Named;
 
 // SessionScoped: bilaketaren emaitzak eta aukeratutako eskaintza orri batetik
@@ -23,6 +25,9 @@ import jakarta.inject.Named;
 @SessionScoped
 public class KontsultatuEskaintzakBean implements Serializable {
 	private static final long serialVersionUID = 1L;
+
+	@Inject
+	private SaioaBean saioa;
 
 	private String bilaketa = "";
 	private List<Sale> eskaintzak = new ArrayList<>();
@@ -45,6 +50,18 @@ public class KontsultatuEskaintzakBean implements Serializable {
 		return "ikusi";
 	}
 
+	public String gogokoaAldatu() {
+		BLFacade facadeBL = FacadeBean.getBusinessLogic();
+		if (facadeBL == null || aukeratua == null || !saioa.isSaioaHasita()) {
+			return null;
+		}
+		Seller eguneratua = facadeBL.gogokoaAldatu(saioa.getSaltzailea().getEmail(), aukeratua.getSaleNumber());
+		if (eguneratua != null) {
+			saioa.setSaltzailea(eguneratua);
+		}
+		return null;
+	}
+
 	public String getEgoeraIzena() {
 		return aukeratua == null ? "" : Egoerak.izena(aukeratua.getStatus());
 	}
@@ -58,7 +75,12 @@ public class KontsultatuEskaintzakBean implements Serializable {
 	}
 
 	public List<Sale> getEskaintzak() {
-		return eskaintzak;
+		if (!saioa.isSaioaHasita() || eskaintzak == null) {
+			return eskaintzak;
+		}
+		List<Sale> emaitza = new ArrayList<>(eskaintzak);
+		emaitza.sort((a, b) -> Boolean.compare(saioa.isGogokoa(b), saioa.isGogokoa(a)));
+		return emaitza;
 	}
 
 	public Sale getAukeratua() {

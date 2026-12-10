@@ -7,6 +7,7 @@ package eredua.bean;
 import java.io.Serializable;
 
 import businessLogic.BLFacade;
+import domain.Sale;
 import domain.Seller;
 import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
@@ -54,6 +55,10 @@ public class SaioaBean implements Serializable {
 
 	public boolean isSaioaHasita() {
 		return saltzailea != null;
+	}
+
+	public boolean isGogokoa(Sale sale) {
+		return saltzailea != null && saltzailea.isGogokoa(sale);
 	}
 
 	public String getEmail() {
