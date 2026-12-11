@@ -207,9 +207,11 @@ input[type="file"] {
 
 .hasiera-botoiak .botoia {
 	display: block;
-	width: 240px;
+	width: 340px;
+	max-width: 100%;
 	margin-bottom: 8px;
 	padding: 7px 14px;
+	white-space: normal;
 }
 
 /* Mezuak */

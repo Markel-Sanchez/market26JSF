@@ -48,6 +48,25 @@
 		</navigation-case>
 	</navigation-rule>
 
+	<navigation-rule>
+		<from-view-id>/DeskribapenaBilatu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>ikusi</from-outcome>
+			<to-view-id>/EskaintzaIkusi.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+	</navigation-rule>
+	
+	<!-- DeskribapenaBilatu orri berritik, eskaintzaren xehastasunak ikustera pasa -->
+	<navigation-rule>
+		<from-view-id>/DeskribapenaBilatu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>ikusi</from-outcome>
+			<to-view-id>/EskaintzaIkusi.xhtml</to-view-id>
+			<redirect />
+	</navigation-case>
+	</navigation-rule>
+
 	<!-- "*": edozein orritatik erabil daitezkeen erregelak -->
 	<navigation-rule>
 		<from-view-id>*</from-view-id>
@@ -79,6 +98,11 @@
 		<navigation-case>
 			<from-outcome>kontsultatu</from-outcome>
 			<to-view-id>/EskaintzakKontsultatu.xhtml</to-view-id>
+			<redirect />
+		</navigation-case>
+		<navigation-case>
+			<from-outcome>deskribapenaBilatu</from-outcome>
+			<to-view-id>/DeskribapenaBilatu.xhtml</to-view-id>
 			<redirect />
 		</navigation-case>
 	</navigation-rule>

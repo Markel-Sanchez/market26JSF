@@ -74,4 +74,8 @@ public class BLFacadeImplementation implements BLFacade {
 	public Seller gogokoaAldatu(String sellerEmail, Integer saleNumber) {
 		return dbManager.gogokoaAldatu(sellerEmail, saleNumber);
 	}
+	
+	public List<Sale> getSalesByDescription(String desc){
+		return dbManager.getSalesByDescription(desc);
+	}
 }

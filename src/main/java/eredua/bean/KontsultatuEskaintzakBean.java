@@ -32,6 +32,7 @@ public class KontsultatuEskaintzakBean implements Serializable {
 	private String bilaketa = "";
 	private List<Sale> eskaintzak = new ArrayList<>();
 	private Sale aukeratua;
+	private String itzuliOrria = "kontsultatu";
 
 	public void bilatu() {
 		BLFacade facadeBL = FacadeBean.getBusinessLogic();
@@ -46,8 +47,17 @@ public class KontsultatuEskaintzakBean implements Serializable {
 
 	// Taulako errenkada bakoitzeko "Ikusi" botoiak bere eskaintza pasatzen dio
 	public String ikusi(Sale sale) {
+		return ikusi(sale, "kontsultatu");
+	}
+
+	public String ikusi(Sale sale, String nondik) {
 		aukeratua = sale;
+		itzuliOrria = nondik;
 		return "ikusi";
+	}
+
+	public String itzuli() {
+		return itzuliOrria;
 	}
 
 	public String gogokoaAldatu() {

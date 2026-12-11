@@ -56,7 +56,7 @@
 				<h:commandButton styleClass="botoia"
 					value="#{saioa.isGogokoa(kontsultatu.aukeratua) ? '★ Gogokoetatik kendu' : '☆ Gogokoetan gorde'}"
 					action="#{kontsultatu.gogokoaAldatu}" rendered="#{saioa.saioaHasita}" />
-				<h:commandButton styleClass="botoia" value="Itzuli" action="kontsultatu" immediate="true" />
+				<h:commandButton styleClass="botoia" value="Itzuli" action="#{kontsultatu.itzuli}" immediate="true" />
 			</p>
 		</h:form>
 

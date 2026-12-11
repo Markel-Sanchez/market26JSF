@@ -42,4 +42,6 @@ public interface BLFacade {
 	public List<Iruzkina> getIruzkinak(Integer saleNumber);
 
 	public Seller gogokoaAldatu(String sellerEmail, Integer saleNumber);
+	
+	public List<Sale> getSalesByDescription(String desc);
 }

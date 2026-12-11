@@ -141,6 +141,25 @@ public class HibernateDataAccess {
 			em.close();
 		}
 	}
+	
+	public List<Sale> getSalesByDescription(String desc) {
+		EntityManager em = JPAUtil.getEntityManager();
+		try {
+			em.getTransaction().begin();
+			TypedQuery<Sale> q = em.createQuery(
+					"select s from Sale s where s.description like :desc", Sale.class);
+			q.setParameter("desc", "%" + desc + "%");
+			List<Sale> result = q.getResultList();
+			em.getTransaction().commit();
+			return result;
+		} catch (RuntimeException e) {
+			if (em.getTransaction().isActive())
+				em.getTransaction().rollback();
+			throw e;
+		} finally {
+			em.close();
+		}
+	}
 
 	public Seller login(String email, String password) {
 		EntityManager em = JPAUtil.getEntityManager();
